@@ -1,1 +1,20 @@
-const CACHE='svoboda-shell-v2';const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}).catch(()=>caches.match('./index.html'))))});
+const CACHE='svoboda-shell-v3';
+const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('svoboda-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(event.request,{cache:'no-store'});
+      if(response&&response.ok)cache.put(event.request,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(event.request);
+      if(cached)return cached;
+      if(event.request.mode==='navigate')return (await cache.match('./index.html'))||Response.error();
+      throw error;
+    }
+  })());
+});
