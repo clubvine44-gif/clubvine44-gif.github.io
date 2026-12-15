@@ -1,0 +1,32 @@
+name: Svoboda PWA checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "svoboda/**"
+      - ".github/workflows/svoboda-check.yml"
+  pull_request:
+    paths:
+      - "svoboda/**"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check svoboda/app.js
+          node --check svoboda/sw.js
+      - name: Validate manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('svoboda/manifest.webmanifest','utf8'))"
+      - name: Check required PWA files
+        run: |
+          test -s svoboda/index.html
+          test -s svoboda/style.css
+          test -s svoboda/app.js
+          test -s svoboda/sw.js
+          grep -q 'manifest.webmanifest' svoboda/index.html
+          grep -q 'serviceWorker' svoboda/app.js
