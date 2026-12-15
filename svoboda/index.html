@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <title>Свобода — твой путь</title>
 </head>
 <body>
@@ -39,7 +39,7 @@
 </header>
 <main>
 <section class="view active" id="view-home" aria-label="Сегодня">
-<div class="welcome"><div><div class="eyebrow">ВЕРНИ СЕБЕ КОНТРОЛЬ</div><h1>Сегодня —<br><em>твой выбор.</em></h1></div><div class="date-chip" id="todayDate"></div></div>
+<div class="welcome"><div><div class="eyebrow">ВЕРНИ СЕБЕ КОНТРОЛЬ</div></div><div class="date-chip" id="todayDate"></div></div>
 <article class="hero-card">
 <div class="hero-top"><div><span class="hero-overline">БЕЗ СИГАРЕТ</span><div class="hero-context">Твоё время свободы</div></div><span class="status-chip"><i></i><b id="streakDays">0</b> ДНЕЙ СВОБОДЫ</span></div>
 <div class="hero-main"><div class="timer-block"><div class="timer-caption">ТЫ НЕ КУРИШЬ УЖЕ</div><div class="timer" id="mainTimer">00<span>ч</span> 00<span>м</span> 00<span>с</span></div><div class="timer-sub" id="quitSince">С момента последней сигареты</div></div>
@@ -92,5 +92,5 @@
 <div class="modal-backdrop hidden" id="settingsModal"><section class="modal settings-modal"><div class="modal-top"><div><div class="eyebrow">ПЕРСОНАЛЬНЫЕ ПАРАМЕТРЫ</div><h2>Настройки</h2></div><button class="icon-button close-button" id="closeSettings" aria-label="Закрыть"><span>×</span></button></div><label>Последняя сигарета<input id="editDate" type="datetime-local"></label><div class="form-grid"><label>Сигарет в день<input id="editDaily" type="number" min="1" max="100"></label><label>Цена пачки, ₽<input id="editPrice" type="number" min="1"></label></div><label>Сигарет в пачке<input id="editPack" type="number" min="1" max="100"></label><label>Моя причина<textarea id="editReasonText" rows="2"></textarea></label><div class="settings-actions"><button class="main-action" id="saveSettings"><span class="action-icon"><svg><use href="#i-check"/></svg></span><span class="action-copy"><b>Сохранить изменения</b></span><svg class="action-arrow"><use href="#i-arrow"/></svg></button><button class="outline-btn" id="exportData">Скачать резервную копию</button><button class="outline-btn" id="importData">Восстановить из копии</button><input id="importFile" type="file" accept="application/json" hidden><button class="outline-btn" id="calendarExport">Напоминания для календаря iPhone</button><button class="text-action danger" id="recordSlip">Зафиксировать срыв</button><button class="text-action danger" id="deleteAll">Удалить все данные</button></div><p class="tiny muted">Данные хранятся локально в Safari. Резервную копию рекомендуется периодически сохранять. Системные уведомления из закрытого приложения требуют Web Push-сервера; здесь доступен импорт расписания в Календарь.</p></section></div>
 <div class="modal-backdrop hidden" id="reasonModal"><section class="modal"><div class="eyebrow">ТВОЙ ЛИЧНЫЙ СМЫСЛ</div><h2>Ради чего ты это делаешь?</h2><textarea id="reasonInput" rows="4"></textarea><button class="main-action" id="saveReason"><span class="action-icon"><svg><use href="#i-check"/></svg></span><span class="action-copy"><b>Сохранить причину</b></span><svg class="action-arrow"><use href="#i-arrow"/></svg></button><button class="text-action" id="closeReason">Отмена</button></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body></html>
