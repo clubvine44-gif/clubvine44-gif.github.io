@@ -212,3 +212,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(min-width:620px){.app{padding:0 30px}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:15px 13px}.modal-backdrop{align-items:center}.hero-card{padding:26px}.welcome{padding-top:38px}.bottom-nav{gap:25px}.nav-item{flex:0 1 110px}.breath-card{grid-template-columns:150px minmax(0,1fr);padding:23px}.breath-visual{width:145px;height:145px}.breath-core{width:96px;height:96px}}
 @media(max-width:370px){.app{padding:0 15px}.hero-card{padding:19px 16px}.timer{font-size:32px;letter-spacing:-1.9px}.progress-orbit{flex-basis:88px;width:88px;height:88px}.progress-orbit svg{width:88px;height:88px}.orbit-center strong{font-size:18px}.breath-card{grid-template-columns:102px minmax(0,1fr);gap:12px;padding:14px}.breath-visual{width:100px;height:100px}.breath-core{width:70px;height:70px}.breath-copy h2{font-size:14px}.breath-copy p{font-size:8px}.secondary-btn{font-size:8px;padding:9px 10px}.fact-foot{font-size:7px}.fact-foot a{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Refinement pass: calmer navigation, stable iOS forms, restrained motion */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{overscroll-behavior-x:none}
+.app,main,.view{min-width:0;max-width:100%}
+.welcome{min-height:44px;padding:14px 2px 15px;align-items:center}
+.welcome>div:first-child{display:none}
+.date-chip{max-width:none;padding:0;text-align:left;font-size:11px;color:var(--muted)}
+.page-intro{display:none}
+.section-title{display:none}
+.view.active{animation:pageIn .24s ease-out both}
+@keyframes pageIn{from{opacity:.94;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero-card:before{display:none}
+.nav-item:before{display:none}
+.nav-item.active svg{transform:none}
+.nav-item{transition:color .18s ease}
+.nav-item.active{color:var(--accent)}
+.nav-item.active small{font-weight:750}
+.action-arrow,.secondary-btn svg,.outline-btn svg,.text-action svg,.fact-foot a svg,.urge-banner .chevron{display:none!important}
+.main-action{gap:12px;min-height:58px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.45)}
+.main-action:active{transform:translateY(1px);filter:brightness(.97)}
+.secondary-btn,.outline-btn{min-height:44px;border-radius:11px;letter-spacing:.05px;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.secondary-btn:active,.outline-btn:active{transform:none;background:rgba(185,226,185,.14)}
+.text-action{min-height:40px}
+.urge-banner:active,.metric:active,.moods button:active{transform:none}
+.breath-card{grid-template-columns:124px minmax(0,1fr);gap:18px;background:linear-gradient(145deg,#1d2b22,#17221b)}
+.breath-visual{width:120px;height:120px}
+.breath-ring{border-style:solid;animation:none!important}
+.ring-outer{inset:1px;border-color:rgba(185,226,185,.12)}
+.ring-inner{inset:13px;border-color:rgba(185,226,185,.19);box-shadow:none}
+.breath-core{width:78px;height:78px;background:linear-gradient(145deg,#294532,#1c3023);border:1px solid rgba(185,226,185,.38);box-shadow:0 0 0 7px rgba(185,226,185,.035);transition:transform 4s cubic-bezier(.35,.05,.2,1),box-shadow 4s ease}
+.breath-core.inhale{transform:scale(1.12);box-shadow:0 0 0 10px rgba(185,226,185,.055),0 0 24px rgba(143,200,149,.12)}
+.breath-core.exhale{transform:scale(.91);box-shadow:0 0 0 4px rgba(185,226,185,.025)}
+.breath-core.breathing{animation:breathCycle 10s ease-in-out infinite}
+@keyframes breathCycle{0%,100%{transform:scale(.91);box-shadow:0 0 0 4px rgba(185,226,185,.025)}40%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(185,226,185,.055),0 0 24px rgba(143,200,149,.12)}}
+.urge-form select,.modal input,.modal textarea,.journal-card textarea{font-size:16px!important;line-height:1.35;min-height:48px;padding:13px 14px;margin:8px 0 16px;max-width:100%;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.modal textarea,.journal-card textarea{min-height:110px;resize:vertical}
+input[type="datetime-local"],input[type="number"]{font-size:16px!important}
+select{font-size:16px!important}
+.modal{overscroll-behavior:contain}
+.modal-backdrop{overscroll-behavior:contain}
+button,a{-webkit-touch-callout:none}
+@media(max-width:370px){.breath-card{grid-template-columns:96px minmax(0,1fr);gap:12px}.breath-visual{width:94px;height:94px}.breath-core{width:66px;height:66px}.breath-copy h2{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.breath-core.breathing{animation:none!important;transform:none!important}}
