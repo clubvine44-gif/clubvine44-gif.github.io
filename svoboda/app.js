@@ -25,7 +25,7 @@ function date(t){return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'sh
 function plural(n,a,b,c){let x=n%100,y=n%10;return x>=11&&x<=14?c:y===1?a:y>=2&&y<=4?b:c}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2500)}
-function milestones(){let a=[],t,i=0;for(t=2*H;t<=48*H;t+=2*H)a.push(t);for(t=52*H;t<=7*D;t+=4*H)a.push(t);for(t=8*D;t<=14*D;t+=D)a.push(t);for(t=21*D;t<=365*D;t+=W)a.push(t);return a.map(t=>({id:'m'+i++,offset:t,label:t<=48*H?(t/H)+' часа без сигарет':t<=7*D?(t/H)+' часов без сигарет':t<=14*D?(t/D)+' день без сигарет':Math.round(t/D)+' дней без сигарет'}))}
+function milestones(){let a=[],t,i=0;for(t=2*H;t<=48*H;t+=2*H)a.push(t);for(t=52*H;t<=7*D;t+=4*H)a.push(t);for(t=8*D;t<=14*D;t+=D)a.push(t);for(t=21*D;t<=365*D;t+=W)a.push(t);return a.map(t=>({id:'m'+i++,offset:t,label:t<=48*H?(t/H)+' часа без сигарет':t<=7*D?(t/H)+' часов без сигарет':t<=14*D?(t/D)+' '+plural(t/D,'день','дня','дней')+' без сигарет':Math.round(t/D)+' дней без сигарет'}))}
 const marks=milestones();
 function done(){return new Set(state.events.filter(e=>e.type==='check'&&(e.runId||1)===(state.runId||1)).map(e=>e.id))}
 function progress(){let e=Math.max(0,Date.now()-state.quitAt),d=done(),next=marks.find(m=>!d.has(m.id));if(!next)return{elapsed:e,next:null,ratio:1,left:0,late:0};let i=marks.indexOf(next),start=i?marks[i-1].offset:0,ratio=Math.max(0,Math.min(1,(e-start)/(next.offset-start))),late=marks.filter(m=>m.offset<=e&&!d.has(m.id)).length;return{elapsed:e,next,ratio,left:Math.max(0,state.quitAt+next.offset-Date.now()),late}}
